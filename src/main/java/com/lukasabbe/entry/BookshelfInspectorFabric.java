@@ -65,12 +65,16 @@ public class BookshelfInspectorFabric implements ModInitializer, ClientModInitia
                 ((payload, context) -> BookshelfInspector.networkHandlers.modServerPayloadHandler.receive(payload, context.player())));
 
 
-        //? if >= 1.21.11 {
+        //? if >= 1.21.11 <=26.3{
         
-        HudElementRegistry.attachElementAfter(
+        /*HudElementRegistry.attachElementAfter(
                 VanillaHudElements.CROSSHAIR,
                 Identifier.fromNamespaceAndPath("bookshelfinspector", "inspect"),
                 (ctx, dt) -> HudRenderer.hudRender(ctx, Minecraft.getInstance()));
+        *///?} elif >=26.4 {
+        HudElementRegistry.addFirst(
+                Identifier.fromNamespaceAndPath("bookshelfinspector", "inspect"), (graphics ->
+                        HudRenderer.hudRender(graphics, Minecraft.getInstance())));
         //?} else {
         /*HudRenderCallback.EVENT.register((ctx, dt) -> HudRenderer.hudRender(ctx, Minecraft.getInstance()));
         *///?}
