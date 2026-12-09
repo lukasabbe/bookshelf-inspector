@@ -53,7 +53,7 @@ dependencies {
     fapi("fabric-lifecycle-events-v1", "fabric-resource-loader-v0", "fabric-content-registries-v0", "fabric-registry-sync-v0", "fabric-renderer-api-v1", "fabric-rendering-v1", "fabric-renderer-indigo", "fabric-screen-api-v1")
     include(implementation("org.yaml:snakeyaml:${property("deps.yaml")}")!!)
 
-    if (stonecutter.eval(stonecutter.current.version, "<=26.3")) {
+    if (stonecutter.eval(stonecutter.current.version, "<=26.4")) {
         //Mod menu
         val modMenu = property("deps.modmenu") as String
         modApi("com.terraformersmc:modmenu:$modMenu")

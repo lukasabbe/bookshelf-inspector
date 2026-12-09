@@ -1,7 +1,7 @@
 package com.lukasabbe.entry;
 
 //? if fabric {
-/*import com.lukasabbe.BookshelfInspector;
+import com.lukasabbe.BookshelfInspector;
 import com.lukasabbe.BookshelfInspectorClient;
 import com.lukasabbe.network.packets.*;
 import com.lukasabbe.renderer.HudRenderer;
@@ -18,8 +18,8 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.resources.Identifier;
 //? } else {
-/^import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
-^///?}
+/*import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+*///?}
 
 public class BookshelfInspectorFabric implements ModInitializer, ClientModInitializer {
     @Override
@@ -33,12 +33,12 @@ public class BookshelfInspectorFabric implements ModInitializer, ClientModInitia
         PayloadTypeRegistry.clientboundPlay().register(ModCheckPayload.ID, ModCheckPayload.CODEC);
 
          //?} elif < 26.1 {
-        /^PayloadTypeRegistry.playC2S().register(BookShelfInventoryRequestPayload.ID, BookShelfInventoryRequestPayload.CODEC);
+        /*PayloadTypeRegistry.playC2S().register(BookShelfInventoryRequestPayload.ID, BookShelfInventoryRequestPayload.CODEC);
         PayloadTypeRegistry.playC2S().register(LecternInventoryRequestPayload.ID, LecternInventoryRequestPayload.CODEC);
         PayloadTypeRegistry.playC2S().register(ShelfInventoryRequestPayload.ID, ShelfInventoryRequestPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(BookShelfInventoryPayload.ID, BookShelfInventoryPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(ModCheckPayload.ID, ModCheckPayload.CODEC);
-        ^///?}
+        *///?}
 
         ServerPlayNetworking.registerGlobalReceiver(
                 BookShelfInventoryRequestPayload.ID,
@@ -67,19 +67,19 @@ public class BookshelfInspectorFabric implements ModInitializer, ClientModInitia
 
         //? if >= 1.21.11 <=26.3{
         
-        /^HudElementRegistry.attachElementAfter(
+        /*HudElementRegistry.attachElementAfter(
                 VanillaHudElements.CROSSHAIR,
                 Identifier.fromNamespaceAndPath("bookshelfinspector", "inspect"),
                 (ctx, dt) -> HudRenderer.hudRender(ctx, Minecraft.getInstance()));
-        ^///?} elif >=26.4 {
+        *///?} elif >=26.4 {
         HudElementRegistry.addFirst(
                 Identifier.fromNamespaceAndPath("bookshelfinspector", "inspect"), (graphics ->
                         HudRenderer.hudRender(graphics, Minecraft.getInstance())));
         //?} else {
-        /^HudRenderCallback.EVENT.register((ctx, dt) -> HudRenderer.hudRender(ctx, Minecraft.getInstance()));
-        ^///?}
+        /*HudRenderCallback.EVENT.register((ctx, dt) -> HudRenderer.hudRender(ctx, Minecraft.getInstance()));
+        *///?}
 
         BookshelfInspectorClient.clientInit();
     }
 }
-*///?}
+//?}
